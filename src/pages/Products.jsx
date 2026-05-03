@@ -2,14 +2,14 @@
 import React, { useEffect, useState } from "react";
 import { useInventory } from "../context/InventoryContext";
 import { useCart } from "../context/CartContext";
-import { useDebounce } from "../hooks/useDebounce";
+
 
 const Products = () => {
   const { products, fetchProducts, loading } = useInventory();
   const { addToCart } = useCart();
 
   const [search, setSearch] = useState("");
-  const debouncedSearch = useDebounce(search);
+ 
 
   useEffect(() => {
     const controller = new AbortController();
@@ -18,9 +18,7 @@ const Products = () => {
     return () => controller.abort();
   }, []);
 
-  const filtered = products.filter((p) =>
-    p.title.toLowerCase().includes(debouncedSearch.toLowerCase())
-  );
+
 
   if (loading) return <h2>Loading...</h2>;
 
